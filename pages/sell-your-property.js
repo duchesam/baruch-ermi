@@ -16,7 +16,7 @@ const faqs=[
 ];
 
 export default function Sellers(){return <Layout
-  title="Sell Your Property in Tampa Bay"
+  title="Sell Your House As-Is in Tampa Bay"
   description={description}
   path="/sell-your-property"
   schemas={[

@@ -11,6 +11,8 @@ const privateRoutes = [
   '/operations/:path*',
   '/operations-demo/:path*',
   '/sign-in/:path*',
+  '/team-portal/:path*',
+  '/thank-you/:path*',
 ];
 
 export default {

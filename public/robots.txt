@@ -6,6 +6,8 @@ Disallow: /lead-automation
 Disallow: /creative-financing
 Disallow: /operations
 Disallow: /sign-in
+Disallow: /team-portal
+Disallow: /thank-you
 Disallow: /api/
 
 User-agent: ChatGPT-User
@@ -16,6 +18,8 @@ Disallow: /lead-automation
 Disallow: /creative-financing
 Disallow: /operations
 Disallow: /sign-in
+Disallow: /team-portal
+Disallow: /thank-you
 Disallow: /api/
 
 # Search visibility is enabled independently of model-training access.
@@ -30,6 +34,8 @@ Disallow: /lead-automation
 Disallow: /creative-financing
 Disallow: /operations
 Disallow: /sign-in
+Disallow: /team-portal
+Disallow: /thank-you
 Disallow: /api/
 
 Sitemap: https://baruch-ermi.org/sitemap.xml

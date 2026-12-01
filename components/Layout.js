@@ -2,7 +2,7 @@ import Head from 'next/head';
 import Header from './Header';
 import Footer from './Footer';
 import AttributionTracker from './AttributionTracker';
-import { SITE, absoluteUrl, webPageSchema, websiteSchema } from '../lib/seo';
+import { SITE, absoluteUrl, breadcrumbSchema, webPageSchema, websiteSchema } from '../lib/seo';
 
 function safeJson(value) {
   return JSON.stringify(value).replace(/</g, '\\u003c');
@@ -20,10 +20,15 @@ export default function Layout({
 }) {
   const canonical = absoluteUrl(path);
   const socialImage = absoluteUrl(image);
-  const fullTitle = title.endsWith(SITE.name) ? title : `${title} | ${SITE.name}`;
+  const fullTitle = title?.endsWith(SITE.name) ? title : title ? `${title} | ${SITE.name}` : `${SITE.name} | Tampa Bay Property Solutions`;
+  const schemaPageType = pageType === 'Article' ? 'WebPage' : pageType;
+  const breadcrumbs = path !== '/' && !schemas.some(schema => schema['@type'] === 'BreadcrumbList')
+    ? [breadcrumbSchema([{ name: 'Home', href: '/' }, { name: title || 'Page', href: path }])]
+    : [];
   const graph = privatePage ? [] : [
     websiteSchema(),
-    webPageSchema({ title: fullTitle, description, path, pageType, image }),
+    webPageSchema({ title: fullTitle, description, path, pageType: schemaPageType, image }),
+    ...breadcrumbs,
     ...schemas,
   ];
 

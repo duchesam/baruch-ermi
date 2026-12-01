@@ -18,7 +18,7 @@ export default function ResourcePage({ resource }) {
   const related = RESOURCES.filter(item => item.slug !== resource.slug).slice(0, 3);
 
   return <Layout
-    title={resource.shortTitle}
+    title={resource.title}
     description={resource.description}
     path={path}
     pageType="Article"
