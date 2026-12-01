@@ -1,25 +1,41 @@
-User-agent: *
-Allow: /
-Disallow: /api/
-Disallow: /portal
-Disallow: /lead-desk
-Disallow: /creative-financing
-Disallow: /sign-in
-Disallow: /operations
-Disallow: /lead-automation
-Disallow: /team-portal
-Disallow: /thank-you
-
 User-agent: OAI-SearchBot
 Allow: /
-Disallow: /api/
 Disallow: /portal
 Disallow: /lead-desk
-Disallow: /creative-financing
-Disallow: /sign-in
-Disallow: /operations
 Disallow: /lead-automation
+Disallow: /creative-financing
+Disallow: /operations
+Disallow: /sign-in
 Disallow: /team-portal
 Disallow: /thank-you
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /portal
+Disallow: /lead-desk
+Disallow: /lead-automation
+Disallow: /creative-financing
+Disallow: /operations
+Disallow: /sign-in
+Disallow: /team-portal
+Disallow: /thank-you
+Disallow: /api/
+
+# Search visibility is enabled independently of model-training access.
+User-agent: GPTBot
+Disallow: /
+
+User-agent: *
+Allow: /
+Disallow: /portal
+Disallow: /lead-desk
+Disallow: /lead-automation
+Disallow: /creative-financing
+Disallow: /operations
+Disallow: /sign-in
+Disallow: /team-portal
+Disallow: /thank-you
+Disallow: /api/
 
 Sitemap: https://baruch-ermi.org/sitemap.xml

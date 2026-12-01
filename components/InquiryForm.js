@@ -1,6 +1,8 @@
 import {AUTOMATIONS} from '../data/automations';
 import {useState,useEffect} from 'react';
-export default function InquiryForm({kind='seller',button='Request a Property Review',requestedSystem='',deliveryPreference=''}){const [startedAt,setStarted]=useState(0),[state,setState]=useState({});useEffect(()=>setStarted(Date.now()),[]);async function submit(e){e.preventDefault();setState({busy:true});const f=new FormData(e.currentTarget);const body={...Object.fromEntries(f),kind,startedAt,smsConsent:f.get('smsConsent')==='on',marketingConsent:f.get('marketingConsent')==='on'};if((body.smsConsent||body.marketingConsent)&&!String(body.phone||'').trim()){setState({error:true,message:'Enter a phone number to opt in to text messages, or uncheck both optional text consent boxes.'});return;}try{
+export default function InquiryForm({kind='seller',button='Request a Property Review',requestedSystem='',deliveryPreference=''}){const [startedAt,setStarted]=useState(0),[state,setState]=useState({});useEffect(()=>setStarted(Date.now()),[]);async function submit(e){e.preventDefault();setState({busy:true});const f=new FormData(e.currentTarget);let attribution;
+try { attribution=JSON.parse(sessionStorage.getItem('be-attribution')||'null'); } catch {}
+const body={...Object.fromEntries(f),kind,startedAt,attribution,smsConsent:f.get('smsConsent')==='on',marketingConsent:f.get('marketingConsent')==='on'};if((body.smsConsent||body.marketingConsent)&&!String(body.phone||'').trim()){setState({error:true,message:'Enter a phone number to opt in to text messages, or uncheck both optional text consent boxes.'});return;}try{
  const remaining = 2100 - (Date.now() - startedAt);
  if (remaining > 0) {
   // Fast submissions still need to satisfy the API's two-second spam check.
