@@ -23,6 +23,17 @@ test('public feed fetches a bounded recent CSV batch and keeps source URLs',asyn
  assert.equal(requested.length,3);
 });
 
+test('public feed refuses redirects and oversized listings or CSV files',async()=>{
+ const options=[];
+ const listing='<a href="ProbateFiling_20261207.csv">file</a>';
+ const redirectFetch=async(_url,init)=>{options.push(init);return {ok:true,text:async()=>listing};};
+ await listRecentProbateFiles({fetchImpl:redirectFetch,now,days:7});
+ assert.equal(options[0].redirect,'error');
+
+ await assert.rejects(()=>listRecentProbateFiles({fetchImpl:async()=>new Response('x'.repeat(1_000_001)),now,days:7}),/directory exceeds/);
+ await assert.rejects(()=>fetchRecentProbateFiles({fetchImpl:async url=>url.endsWith('/')?{ok:true,text:async()=>listing}:new Response('x'.repeat(2_000_001)),now,days:7}),/ProbateFiling_20261207\.csv exceeds/);
+});
+
 test('public feed rejects invalid date ranges',async()=>{
  await assert.rejects(()=>listRecentProbateFiles({fetchImpl:async()=>{throw Error('should not fetch');},now,days:31}),/1 to 30 days/);
 });
