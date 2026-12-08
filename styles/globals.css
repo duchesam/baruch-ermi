@@ -51,3 +51,18 @@
 .resource-preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.resource-preview-grid a{display:flex;flex-direction:column;min-height:180px;border:1px solid #dce4ee;border-radius:10px;background:#fff;padding:25px;transition:transform .2s,box-shadow .2s}.resource-preview-grid a:hover{transform:translateY(-3px);box-shadow:0 15px 35px #22394f0d}.resource-preview-grid span{font-size:13px;letter-spacing:.1em;font-weight:700;color:#2158e8}.resource-preview-grid strong{font-size:21px;line-height:1.4;margin-top:20px;font-weight:600}.content-actions{display:flex;align-items:center;gap:25px;flex-wrap:wrap;margin-top:10px}
 @media(max-width:900px){.article-layout{grid-template-columns:1fr;gap:35px}.article-aside{position:static}.resource-preview-grid{grid-template-columns:1fr}.content-card-grid{grid-template-columns:1fr}.content-card{min-height:0}.resource-list article{grid-template-columns:1fr}.resource-list article>a{white-space:normal}}
 @media(max-width:600px){.breadcrumbs{margin-bottom:22px}.content-card{padding:24px}.content-card h2{font-size:27px}.article-body h2{font-size:27px}.article-body p,.article-body li{font-size:16px}.article-aside{padding:24px}.resource-list h2{font-size:26px}.related-links{flex-direction:column}.related-links a{width:100%}.content-section-title{font-size:30px}}
+
+
+/* Keep authenticated workspace navigation compact and usable on phones. */
+.workspace-links{display:flex;align-items:center;gap:25px;flex-wrap:wrap}
+.workspace-menu-toggle{display:none}
+@media(max-width:760px){
+  .workspace-shell{padding:14px 0}
+  .workspace-nav{width:calc(100% - 36px);flex-wrap:wrap;gap:10px}
+  .workspace-nav>strong{font-size:18px;margin-right:auto}
+  .workspace-menu-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 14px;border:1px solid #526b82;border-radius:5px;background:#2c3e4f;color:#fff;font-size:16px}
+  .workspace-links{display:none;flex:0 0 100%;align-items:stretch;flex-direction:column;gap:0;padding-top:8px;border-top:1px solid #354554}
+  .workspace-links.is-open{display:flex}
+  .workspace-links a{display:flex;align-items:center;min-height:46px;padding:10px 4px;border-bottom:1px solid #ffffff1c;font-size:16px}
+  .workspace-links button{width:100%;min-height:46px;margin-top:10px;text-align:left}
+}

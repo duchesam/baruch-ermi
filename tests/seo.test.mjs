@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { LOCATIONS } from '../data/locations.js';
 import { RESOURCES } from '../data/resources.js';
-import { faqSchema, organizationSchema, serviceSchema } from '../lib/seo.js';
+import { faqSchema, organizationSchema, serviceSchema, SITE } from '../lib/seo.js';
 import { renderSitemap } from '../lib/sitemap.mjs';
 import { sitemapEntries } from '../lib/public-pages.mjs';
 
@@ -24,7 +24,9 @@ test('public location and resource slugs, titles, and descriptions are complete 
 test('structured data identifies the company, services, and complete FAQ answers', () => {
   const organization = organizationSchema();
   assert.equal(organization['@type'], 'Organization');
-  assert.equal(organization.telephone, '+1-813-666-5633');
+  assert.equal(organization.telephone, '+1-833-523-3104');
+  assert.equal(organization.email, 'admin@baruch-ermi.org');
+  assert.equal(SITE.phoneDisplay, '(833) 523-3104');
   assert.equal(organization.url, 'https://baruch-ermi.org/');
 
   const service = serviceSchema({

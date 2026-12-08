@@ -27,7 +27,7 @@ const INITIAL_DEAL: DealInputs = {
   buyerEntity: 'Baruch-Ermi LLC',
   buyerName: '',
   buyerPhone: '(833) 523-3104',
-  buyerEmail: 'admin@baruchermi.org',
+  buyerEmail: 'admin@baruch-ermi.org',
   closingDays: 21,
   inspectionPeriodDays: 7,
 };
@@ -47,7 +47,7 @@ const BLANK_DEAL: DealInputs = {
   buyerEntity: 'Baruch-Ermi LLC',
   buyerName: '',
   buyerPhone: '(833) 523-3104',
-  buyerEmail: 'admin@baruchermi.org',
+  buyerEmail: 'admin@baruch-ermi.org',
   closingDays: 21,
   inspectionPeriodDays: 7,
 };
