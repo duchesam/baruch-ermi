@@ -34,6 +34,12 @@ test('public feed refuses redirects and oversized listings or CSV files',async()
  await assert.rejects(()=>fetchRecentProbateFiles({fetchImpl:async url=>url.endsWith('/')?{ok:true,text:async()=>listing}:new Response('x'.repeat(2_000_001)),now,days:7}),/ProbateFiling_20261207\.csv exceeds/);
 });
 
+test('public feed keeps serialized batches below the Vercel response limit',async()=>{
+ const listing='<a href="ProbateFiling_20261207.csv">file</a><a href="ProbateFiling_20261206.csv">file</a>';
+ const fetchImpl=async url=>url.endsWith('/')?{ok:true,text:async()=>listing}:{ok:true,text:async()=> 'x'.repeat(1_800_000)};
+ await assert.rejects(()=>fetchRecentProbateFiles({fetchImpl,now,days:7}),/3\.5 MB safe import limit/);
+});
+
 test('public feed rejects invalid date ranges',async()=>{
  await assert.rejects(()=>listRecentProbateFiles({fetchImpl:async()=>{throw Error('should not fetch');},now,days:31}),/1 to 30 days/);
 });
