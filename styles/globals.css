@@ -54,8 +54,7 @@
 
 
 /* Keep authenticated workspace navigation compact and usable on phones. */
-.workspace-nav{flex-wrap:nowrap}
-.workspace-links{display:flex;align-items:center;gap:25px}
+.workspace-links{display:flex;align-items:center;gap:25px;flex-wrap:wrap}
 .workspace-menu-toggle{display:none}
 @media(max-width:760px){
   .workspace-shell{padding:14px 0}
