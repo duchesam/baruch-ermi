@@ -15,7 +15,7 @@ export function generatePitchScript(
   const buyerEntity = inputs.buyerEntity.trim() || 'Baruch-Ermi LLC';
   const buyerName = inputs.buyerName.trim() || 'Acquisitions Team';
   const buyerPhone = inputs.buyerPhone.trim() || '(555) 019-2831';
-  const buyerEmail = inputs.buyerEmail.trim() || 'acquisitions@baruch-ermi.com';
+  const buyerEmail = inputs.buyerEmail.trim() || 'admin@baruch-ermi.org';
   const closingDays = inputs.closingDays || 21;
   const inspectionDays = inputs.inspectionPeriodDays || 7;
   const isSubTo = inputs.dealStructure.includes('Subject-To');
